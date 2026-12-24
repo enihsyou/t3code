@@ -64,6 +64,7 @@ describe("thread details items", () => {
       "usage",
       "context",
       "machineLoad",
+      "lastCompletion",
       "environment",
       "workspace",
       "openIn",

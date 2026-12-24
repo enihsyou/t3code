@@ -29,6 +29,7 @@ import {
 import { ThreadDetailsTasks } from "./ThreadDetailsTasks";
 import type { TaskListPlan } from "../../session-logic";
 import { ThreadDetailsItemsMenuItems } from "./ThreadDetailsItemsMenu";
+import { ThreadDetailsLastCompletion } from "./ThreadDetailsLastCompletion";
 import {
   resolveThreadDetailsOrder,
   resolveThreadDetailsVisibility,
@@ -357,6 +358,11 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
           machineLoad: visible.machineLoad ? (
             <ThreadDetailsMachineLoad environmentId={props.environmentId} />
           ) : null,
+          // A draft has no run to count from.
+          lastCompletion:
+            visible.lastCompletion && !props.draftId ? (
+              <ThreadDetailsLastCompletion threadRef={activeThreadRef} />
+            ) : null,
         };
         return (
           <>
